@@ -2,7 +2,8 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import emailjs from '@emailjs/browser';
 import { Notification } from './notification';
-import { environment } from '../environments/environment';
+//import { environment } from './environments/environment';
+import { environment } from './environments/environment';
 
 
 @Component({
