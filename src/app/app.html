@@ -1,26 +1,110 @@
 <main class="min-h-screen bg-slate-950 text-slate-100 overflow-hidden">
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_35%),radial-gradient(circle_at_60%_20%,_rgba(248,113,113,0.2),_transparent_25%),linear-gradient(135deg,#0f172a,#020617)]"></div>
   <div class="absolute inset-x-0 top-0 h-40 bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22 viewBox=%220 0 800 400%22%3E%3Cg fill-opacity%3D%220.15%22%3E%3Cpath fill%3D%22%23facc15%22 d%3D%22M70 120c30-20 70 20 110 10s70-50 110-30 70 70 110 60 70-70 110-80 70 40 110 50 70-40 110-20v260H0V120z%22/%3E%3Cpath fill%3D%22%23f472b6%22 d%3D%22M0 220c30-40 90-40 120-10s30 80 70 90 100-20 130-60 90-50 130-20 90 20 120-10v130H0V220z%22/%3E%3C/g%3E%3C/svg%3E')] bg-cover opacity-40"></div>
+<!------------------->
 
   <section class="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
     <div class="grid gap-8 lg:grid-cols-[1.4fr_0.9fr]" >
       <div class="rounded-[2rem] border border-white/10 bg-slate-900/95 p-8 shadow-[0_30px_80px_rgba(15,23,42,0.55)] backdrop-blur-xl">
         <div class="overlay flex flex-col gap-6">
-          <!---<div class="flex items-center gap-4 rounded-3xl bg-red-600/20 p-4 ring-1 ring-red-500/30">
-            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-3xl font-black text-white shadow-lg shadow-red-500/30">P</div>
+       
+                <!--- Top Bar  notification button -->
+  <button
+      (click)="toggleNotifications()"
+      class="relative  gap-4  -top-2 -right-110  bg-pink-500 hover:bg-pink-600
+             px-3 py-2  h-12 w-12 text-2xl rounded-full
+             shadow-lg transition-all duration-300">🔔 
+
+            @if (notificationCount() > 0) {
+       <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full
+           flex items-center justify-center animate-pulse"> {{ notificationCount() }}</span>
+
+}
+      <!---<span
+        *ngIf="notificationCount() > 0"
+        class="absolute -top-2 -right-2
+               bg-red-500 text-white text-xs
+               w-6 h-6 rounded-full
+               flex items-center justify-center
+               animate-pulse">
+        {{ notificationCount() }}
+      </span>--->
+      
+    </button>
+        
+  <!-- Notification Panel -->
+@if (showNotifications()) {
+  <div
+   
+    class="absolute right-4 top-20
+           w-80 bg-white rounded-3xl
+           shadow-2xl p-4 z-50">
+
+    <h2 class="text-xl font-bold text-pink-600 mb-4">
+
+      Recent RSVPs
+
+    </h2>
+
+    <!---<div *ngFor="let rsvp of notifications()"class="border-b border-pink-100 py-3">
+
+      <p class="font-semibold text-gray-800">
+
+        {{ rsvp.name}}- {{ rsvp.guests}} guest(s) -{{rsvp.response}}
+
+      </p>
+
+      <p class="text-sm text-gray-500" >
+
+        RSVP'd with {{ rsvp.guests}} guest(s)
+
+      </p>
+
+    </div>--->
+
+    @for (rsvp of notifications(); track rsvp.email) {
+
+  <div class="border-b border-pink-100 py-3">
+
+    <p class="font-semibold text-gray-800">
+      {{ rsvp.name }} - {{ rsvp.guests }} guest(s) - {{ rsvp.response }}
+    </p>
+
+  </div>
+
+}
+
+  </div>}
+  
+
+  <!--<div class="absolute right-4 top-20 w-80 bg-white rounded-3xl shadow-2xl p-4 z-50">
+    <h2 class="text-xl font-bold text-pink-600 mb-4"> Recent RSVPs</h2>
+
+    <div class="border-b border-pink-100 py-3">
+      <p class="font-semibold text-gray-800"></p>
+
+      <p class="text-sm text-gray-500">RSVP'd with </p>
+
+    </div>
+  </div>--->
+
+         <!----- <div class="flex items-center gap-4 rounded-3xl bg-red-600/20 p-4 ring-1 ring-red-500/30">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-3xl font-black 
+            text-white shadow-lg shadow-red-500/30">P</div>
     
             <div>
               <p class="text-sm uppercase tracking-[0.35em] text-red-200">Super Mario Party</p>
               <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Palaksh turns 10!</h1>
             </div>
-          </div>---->
-<!---line start-->
-         <!----- <div class="overlay-hidden rounded-3xl border border-white/10 bg-slate-950/90 shadow-inner shadow-sky-900/20">
-            
           </div>--->
+<!---line start-->
+          <div class="overlay-hidden rounded-3xl border border-white/10 bg-slate-950/90 shadow-inner shadow-sky-900/20">
+ 
+    
+          </div>
 <!---line  end--->
           <div class="space-y-4 rounded-3xl border border-white/10 bg-slate-950/90 p-6 shadow-inner shadow-sky-900/20">
-            <video id="listing-video-1" autoplay loop playsinline muted preload="auto" class="bg-video w-full h-full min-h-[220px] object-cover" aria-label="Product video" aria-hidden="false" controls>
+            <video id="listing-video-1"  loop playsinline muted preload="auto" class="bg-video w-full h-full min-h-[220px] object-cover" aria-label="Product video" aria-hidden="false" controls>
              <source src="/assets/Palaksh (01).mp4" type="video/mp4">
             </video>
             <!---<p class="text-lg font-semibold text-sky-300">Level up with us on Saturday, May 23</p>--->
@@ -74,30 +158,55 @@
           </div>
 
           <form class="space-y-4">
+            <label class="block text-lg font-medium text-slate-200">
+            {{title()}}
+              <p class="text-lg font-bold text-amber-300">23 May 2026, Saturday 2:30 PM</p>
+            </label>
+            
             <label class="block text-sm font-medium text-slate-200">
-              Your name
-              <input type="text" [value]="name()"
-          (input)="name.set($any($event.target).value)" placeholder="Super Mario" class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20" />
+              Your name 
+              <input type="text" [value]="name()" (input)="name.set($any($event.target).value)" 
+              placeholder="Super Mario" class="mt-2 w-full rounded-3xl border border-white/10
+               bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-sky-400 
+               focus:ring-2 focus:ring-sky-500/20" />
             </label>
 
             <label class="block text-sm font-medium text-slate-200">
               Email
               <input type="email" [value]="email()"
-          (input)="email.set($any($event.target).value)" placeholder="mario.fan@example.com" class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 px-4 py-3 text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20" />
+          (input)="email.set($any($event.target).value)" placeholder="mario.fan@example.com" 
+          class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 px-4 py-3
+           text-white outline-none transition focus:border-amber-400 focus:ring-2
+            focus:ring-amber-400/20" required/>
             </label>
 
+  <label class="block text-sm font-medium text-slate-200">
+            Number of Guests
+            <input type="number" [value]="guests()" (input)="guests.set($any($event.target).value)" 
+            placeholder="1" class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 
+            px-4 py-3 text-white outline-none transition focus:border-emerald-400 focus:ring-2
+             focus:ring-emerald-400/20" />
+          </label>
+
+            
             <label class="block text-sm font-medium text-slate-200">
               Attending?
-              <select [value]="attending()" (change)="attending.set($any($event.target).value)" class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 px-4 py-3 text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20">
+              <select [value]="attending()" (change)="attending.set($any($event.target).value)"
+               class="mt-2 w-full rounded-3xl border border-white/10 bg-slate-950/90 px-4 py-3
+                text-white outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20">
                 <option>Yes, ready to play!</option>
                 <option>Maybe, let me check</option>
                 <option>Sorry, I can’t make it</option>
               </select>
             </label>
-
-            <button type="button" (click)="submitRsvp()"
-        [disabled]="!name().trim() || !email().trim()" class="inline-flex w-full items-center justify-center rounded-3xl bg-gradient-to-r from-red-500 via-rose-500 to-fuchsia-500 px-5 py-4 text-base font-bold text-white shadow-lg shadow-rose-500/30 transition hover:scale-[1.01]">RSVP Now</button>
+<!--submit rsvp button-->
+            <button type="button" (click)="submitRsvp()" [disabled]="!name().trim() || !email().trim()" 
+            class="inline-flex w-full items-center justify-center rounded-3xl bg-gradient-to-r
+             from-red-500 via-rose-500 to-fuchsia-500 px-5 py-4 text-base font-bold
+              text-white shadow-lg shadow-rose-500/30 transition hover:scale-[1.01]" >RSVP Now</button>
           </form>
+
+
              <!-- Response Message -->
     @if (response()) {
 
@@ -153,9 +262,13 @@
           <div class="grid gap-3 rounded-3xl bg-slate-950/90 p-5 ring-1 ring-white/10 text-slate-300">
             <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Event details</p>
             <ul class="space-y-3 text-sm leading-6">
-              <li class="flex items-center gap-3"><span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-300">🍰</span> Cake, games, and Fun</li>
-              <li class="flex items-center gap-3"><span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300">🎈</span> Family-friendly adventure</li>
-              <li class="flex items-center gap-3"><span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-300">📍</span> *****</li>
+              <li class="flex items-center gap-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl
+                 bg-sky-500/10 text-sky-300">🍰</span> Cake, games, and Fun</li>
+               <li class="flex items-center gap-3">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl
+                 bg-emerald-400/10 text-emerald-300">🎈</span> Family-friendly adventure</li>
+              <!---<li class="flex items-center gap-3"><span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-300">📍</span> *****</li>--->
             </ul>
           </div>
         </div>
@@ -169,10 +282,8 @@
 
 
 
-   
 
-   
-
+ 
 
 
      
