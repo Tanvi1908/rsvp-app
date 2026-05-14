@@ -32,6 +32,7 @@ export class App {
   protected readonly showNotifications = signal(false);
   protected readonly notificationCount = signal(0);
   protected readonly notifications = signal<Notification[]>([]);
+  protected readonly shakeBell = signal(false);
 
   //prevent duplicate
   protected readonly loading = signal(false);
@@ -44,19 +45,41 @@ export class App {
     );
   }
 
+  // mario coin sound
+  protected playSound(type: 'notification' | 'coin'): void {
+
+    const audio = new Audio();
+
+    switch (type) {
+
+      case 'notification':
+        audio.src = '/assets/notification.mp3';
+        break;
+
+      case 'coin':
+        audio.src = '/assets/mario-coin.sound.mp3';
+        break;
+    }
+
+    audio.currentTime = 0;
+
+    audio.play().catch(error => {
+      console.warn('Audio playback blocked:', error);
+    });
+  }
+
   protected submitRsvp(): void {
     debugger;
     const guestName = this.name().trim();
     const guestEmail = this.email().trim().toLowerCase();
     const guestCount = this.guests();
-    const rsvpDeadline = new Date('2026-05-23T23:59:59');
+    const rsvpDeadline = new Date('2026-05-20T23:59:59');
     const today = new Date();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const current = this.notifications();
+    // const current = this.notifications();
 
-    // prevent duplicate
-    const alreadySubmitted = this.notifications();
 
+    if (this.loading()) return;
 
     // // Email validation
     if (!emailPattern.test(guestEmail)) {
@@ -77,6 +100,19 @@ export class App {
       return;
     }
 
+    //prevent duplicate RSVP
+    const alreadySubmitted = this.notifications().some(
+      n => n.name.trim().toLowerCase() === guestName.trim().toLowerCase()
+
+    );
+
+    if (alreadySubmitted) {
+      this.response.set('⚠️ You have already submitted an RSVP.');
+      this.shout.set('Duplicate RSVP blocked');
+      return;
+    }
+
+
     // Required fields || guestCount <= 0
     if (!guestName || !guestEmail) {
       debugger;
@@ -95,22 +131,19 @@ export class App {
       // message: `${guestName} has RSVP'd for the party!`
     };
     // Send email 
-
+    this.loading.set(true);
     emailjs.send(
       environment.emailService,
       environment.emailTemplate,
       templateParams,
       environment.emailJsPublicKey
-      // 'service_45utgdg',
-      // 'template_4pp12dj',
-      // templateParams,
-      // '8lgc692FyIvYU6rEr'
+
     )
 
       .then(() => {
 
         this.response.set(
-          `${guestName}, your RSVP is sent! 🎉`
+          `${guestName}, your RSVP is sent successfully! 🎉`
         );
 
         this.shout.set(
@@ -120,49 +153,72 @@ export class App {
         this.showHostDetails.set(true);
 
         // Add notification
-
-        this.notifications.set([
+        this.notifications.update(current => [
           {
             name: guestName,
             guests: guestCount,
-            //email: guestEmail,
+            email: guestEmail,
             response: this.attending()
           },
           ...current
         ]);
 
+        // this.notifications.set([
+        //   {
+        //     name: guestName,
+        //     guests: guestCount,
+        //     //email: guestEmail,
+        //     response: this.attending()
+        //   },
+        //   ...current
+        // ]);
+
         this.notificationCount.set(
           this.notifications().length
         );
+        this.loading.set(false);
+
+        this.playSound('coin'); // 🔊 success sound
+        //this.playSound('notification');
+
+
+        //shakebell
+        this.shakeBell.set(false);
+        setTimeout(() => {
+          this.shakeBell.set(true);
+
+          setTimeout(() => {
+            this.shakeBell.set(false);
+          }, 600);
+
+        }, 10);
+
+        //RESET FORM FIELDS
+        this.name.set('');
+        this.email.set('');
+        this.guests.set(0);
+        this.attending.set('Yes, ready to play!');
       })
-
-      // notAttending
-
-
-
       .catch((error) => {
         console.error('Email send failed:', error);
         this.response.set(
           '❌ Failed to send RSVP. Please try again.'
         );
         this.shout.set('Email sending failed');
+        this.loading.set(false);
+
+
+
       });
 
     // this.response.set(`${guestName}, your RSVP is sent! You selected “${this.attending()}”.`);
     // this.shout.set('🎉 Host has been notified and is excited to see you!');
     // this.showHostDetails.set(true);
 
-
-
-
     setTimeout(() => {
       this.shout.set('');
-    }, 6000);
+    }, 4000);
   }
-
-
-
-
 
 
 }

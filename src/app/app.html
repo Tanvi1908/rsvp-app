@@ -1,6 +1,10 @@
 <main class="min-h-screen bg-slate-950 text-slate-100 overflow-hidden">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_35%),radial-gradient(circle_at_60%_20%,_rgba(248,113,113,0.2),_transparent_25%),linear-gradient(135deg,#0f172a,#020617)]"></div>
-  <div class="absolute inset-x-0 top-0 h-40 bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22 viewBox=%220 0 800 400%22%3E%3Cg fill-opacity%3D%220.15%22%3E%3Cpath fill%3D%22%23facc15%22 d%3D%22M70 120c30-20 70 20 110 10s70-50 110-30 70 70 110 60 70-70 110-80 70 40 110 50 70-40 110-20v260H0V120z%22/%3E%3Cpath fill%3D%22%23f472b6%22 d%3D%22M0 220c30-40 90-40 120-10s30 80 70 90 100-20 130-60 90-50 130-20 90 20 120-10v130H0V220z%22/%3E%3C/g%3E%3C/svg%3E')] bg-cover opacity-40"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_35%),radial-gradient(circle_at_60%_20%,_rgba(248,113,113,0.2),_transparent_25%),linear-gradient(135deg,#0f172a,#020617)]">
+    
+  </div>
+  <div class="absolute inset-x-0 top-0 h-40 bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 
+  width=%22800%22 height=%22400%22 viewBox=%220 0 800 400%22%3E%3Cg fill-opacity%3D%220.15%22%3E%3Cpath 
+  fill%3D%22%23facc15%22 d%3D%22M70 120c30-20 70 20 110 10s70-50 110-30 70 70 110 60 70-70 110-80 70 40 110 50 70-40 110-20v260H0V120z%22/%3E%3Cpath fill%3D%22%23f472b6%22 d%3D%22M0 220c30-40 90-40 120-10s30 80 70 90 100-20 130-60 90-50 130-20 90 20 120-10v130H0V220z%22/%3E%3C/g%3E%3C/svg%3E')] bg-cover opacity-40"></div>
 <!------------------->
 
   <section class="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -9,42 +13,30 @@
         <div class="overlay flex flex-col gap-6">
        
                 <!--- Top Bar  notification button -->
+
+  <div class="relative w-full fixed -top-2 right-2 z-50">
   <button
-      (click)="toggleNotifications()"
-      class="relative  gap-4  -top-2 -right-110  bg-pink-500 hover:bg-pink-600
-             px-3 py-2  h-12 w-12 text-2xl rounded-full
-             shadow-lg transition-all duration-300">🔔 
+    (click)="toggleNotifications()"
+    class="absolute right-0 top-0 bg-pink-500 hover:bg-pink-600 px-3 py-2 h-12 w-12
+           text-2xl rounded-full shadow-lg transition-all duration-300
+           hover:scale-105 active:scale-95"
+    [class.animate-bounce]="shakeBell()"> 🔔
 
-            @if (notificationCount() > 0) {
-       <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full
-           flex items-center justify-center animate-pulse"> {{ notificationCount() }}</span>
-
-}
-      <!---<span
-        *ngIf="notificationCount() > 0"
-        class="absolute -top-2 -right-2
-               bg-red-500 text-white text-xs
-               w-6 h-6 rounded-full
-               flex items-center justify-center
-               animate-pulse">
+    @if (notificationCount() > 0) {
+      <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6
+                   rounded-full flex items-center justify-center animate-pulse">
         {{ notificationCount() }}
-      </span>--->
-      
-    </button>
-        
+      </span>
+    }
+  </button>
+</div>
+ 
   <!-- Notification Panel -->
 @if (showNotifications()) {
-  <div
-   
-    class="absolute right-4 top-20
-           w-80 bg-white rounded-3xl
-           shadow-2xl p-4 z-50">
 
-    <h2 class="text-xl font-bold text-pink-600 mb-4">
+  <div class="absolute right-4 top-20 w-80 bg-white rounded-2xl shadow-2xl p-4 z-50">
 
-      Recent RSVPs
-
-    </h2>
+    <h2 class="text-xl font-bold text-pink-600 mb-4">Recent RSVPs</h2>
 
     <!---<div *ngFor="let rsvp of notifications()"class="border-b border-pink-100 py-3">
 
@@ -62,18 +54,15 @@
 
     </div>--->
 
-    @for (rsvp of notifications(); track rsvp.email) {
+    @for (rsvp of notifications(); track rsvp.name) {
 
   <div class="border-b border-pink-100 py-3">
 
     <p class="font-semibold text-gray-800">
       {{ rsvp.name }} - {{ rsvp.guests }} guest(s) - {{ rsvp.response }}
     </p>
-
   </div>
-
 }
-
   </div>}
   
 
@@ -104,8 +93,9 @@
           </div>
 <!---line  end--->
           <div class="space-y-4 rounded-3xl border border-white/10 bg-slate-950/90 p-6 shadow-inner shadow-sky-900/20">
-            <video id="listing-video-1" autoplay  loop playsinline muted preload="auto" class="bg-video w-full h-full min-h-[220px] object-cover" aria-label="Product video" aria-hidden="false" controls>
-             <source src="/assets/Palaksh (01).mp4" type="video/mp4">
+            <video id="listing-video-1" autoplay  loop playsinline muted preload="auto" class="bg-video w-full h-full
+             min-h-[220px] object-cover" aria-label="Product video" aria-hidden="false" controls>
+             <source src="/assets/Palaksh 01.mp4" type="video/mp4">
             </video>
             <!---<p class="text-lg font-semibold text-sky-300">Level up with us on Saturday, May 23</p>--->
             <div class="grid gap-4 sm:grid-cols-2">
@@ -159,6 +149,7 @@
 
           <form class="space-y-4">
             <label class="block text-lg font-medium text-slate-200">
+         
             {{title()}}
               <p class="text-lg font-bold text-amber-300">23 May 2026, Saturday 2:30 PM</p>
             </label>
@@ -200,10 +191,17 @@
               </select>
             </label>
 <!--submit rsvp button-->
-            <button type="button" (click)="submitRsvp()" [disabled]="!name().trim() || !email().trim()" 
+            <button type="button" (click)="submitRsvp()" 
+            [disabled]="loading() || !name().trim() || !email().trim()" 
             class="inline-flex w-full items-center justify-center rounded-3xl bg-gradient-to-r
              from-red-500 via-rose-500 to-fuchsia-500 px-5 py-4 text-base font-bold
-              text-white shadow-lg shadow-rose-500/30 transition hover:scale-[1.01]" >RSVP Now</button>
+              text-white shadow-lg shadow-rose-500/30 transition 
+              hover:scale-[1.01] disabled:cursor-not-allowed
+              disabled:opacity-50
+               disabled:hover:scale-100"> 
+               {{ loading() ? 'Sending...' : 'RSVP Now' }}
+              </button>
+
           </form>
 
 
