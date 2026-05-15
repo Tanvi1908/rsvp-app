@@ -137,11 +137,8 @@ export class App {
       environment.emailTemplate,
       templateParams,
       environment.emailJsPublicKey
-
     )
-
       .then(() => {
-
         this.response.set(
           `${guestName}, your RSVP is sent successfully! 🎉`
         );
@@ -153,15 +150,15 @@ export class App {
         this.showHostDetails.set(true);
 
         // Add notification
-        this.notifications.update(current => [
-          {
-            name: guestName,
-            guests: guestCount,
-            email: guestEmail,
-            response: this.attending()
-          },
-          ...current
-        ]);
+        // this.notifications.update(current => [
+        //   {
+        //     name: guestName,
+        //     guests: guestCount,
+        //     email: guestEmail,
+        //     response: this.attending()
+        //   },
+        //   ...current
+        // ]);
 
         // this.notifications.set([
         //   {
@@ -173,25 +170,25 @@ export class App {
         //   ...current
         // ]);
 
-        this.notificationCount.set(
-          this.notifications().length
-        );
+        // this.notificationCount.set(
+        //   this.notifications().length
+        // );
         this.loading.set(false);
 
-        this.playSound('coin'); // 🔊 success sound
+        //this.playSound('coin'); // 🔊 success sound
         //this.playSound('notification');
 
 
         //shakebell
-        this.shakeBell.set(false);
-        setTimeout(() => {
-          this.shakeBell.set(true);
+        //this.shakeBell.set(false);
+        // setTimeout(() => {
+        //   this.shakeBell.set(true);
 
-          setTimeout(() => {
-            this.shakeBell.set(false);
-          }, 600);
+        //   setTimeout(() => {
+        //     this.shakeBell.set(false);
+        //   }, 600);
 
-        }, 10);
+        // }, 10);
 
         //RESET FORM FIELDS
         this.name.set('');

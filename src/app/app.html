@@ -32,29 +32,13 @@
 </div>
  
   <!-- Notification Panel -->
-@if (showNotifications()) {
+<!--@if (showNotifications()) {
 
   <div class="absolute right-4 top-20 w-80 bg-white rounded-2xl shadow-2xl p-4 z-50">
 
     <h2 class="text-xl font-bold text-pink-600 mb-4">Recent RSVPs</h2>
 
-    <!---<div *ngFor="let rsvp of notifications()"class="border-b border-pink-100 py-3">
-
-      <p class="font-semibold text-gray-800">
-
-        {{ rsvp.name}}- {{ rsvp.guests}} guest(s) -{{rsvp.response}}
-
-      </p>
-
-      <p class="text-sm text-gray-500" >
-
-        RSVP'd with {{ rsvp.guests}} guest(s)
-
-      </p>
-
-    </div>--->
-
-    @for (rsvp of notifications(); track rsvp.name) {
+   @for (rsvp of notifications(); track rsvp.name) {
 
   <div class="border-b border-pink-100 py-3">
 
@@ -63,7 +47,7 @@
     </p>
   </div>
 }
-  </div>}
+  </div>}--->
   
 
   <!--<div class="absolute right-4 top-20 w-80 bg-white rounded-3xl shadow-2xl p-4 z-50">
