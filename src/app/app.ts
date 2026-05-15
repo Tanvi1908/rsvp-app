@@ -113,8 +113,8 @@ export class App {
     }
 
 
-    // Required fields 
-    if (!guestName || !guestEmail || guestCount <= 0) {
+    // Required fields || guestCount <= 0
+    if (!guestName || !guestEmail) {
       debugger;
       this.response.set('Please enter your name, email, and the number of guests before sending your RSVP.');
       this.shout.set('⚠️ RSVP incomplete');
