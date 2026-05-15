@@ -32,18 +32,18 @@ export class App {
   protected readonly showNotifications = signal(false);
   protected readonly notificationCount = signal(0);
   protected readonly notifications = signal<Notification[]>([]);
-  protected readonly shakeBell = signal(false);
+  // protected readonly shakeBell = signal(false);
 
   //prevent duplicate
   protected readonly loading = signal(false);
 
   // Toggle notifications panel
-  protected toggleNotifications(): void {
+  // protected toggleNotifications(): void {
 
-    this.showNotifications.set(
-      !this.showNotifications()
-    );
-  }
+  //   this.showNotifications.set(
+  //     !this.showNotifications()
+  //   );
+  // }
 
   // mario coin sound
   protected playSound(type: 'notification' | 'coin'): void {
@@ -76,7 +76,7 @@ export class App {
     const rsvpDeadline = new Date('2026-05-20T23:59:59');
     const today = new Date();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    // const current = this.notifications();
+    //const current = this.notifications();
 
 
     if (this.loading()) return;
@@ -113,8 +113,8 @@ export class App {
     }
 
 
-    // Required fields || guestCount <= 0
-    if (!guestName || !guestEmail) {
+    // Required fields 
+    if (!guestName || !guestEmail || guestCount <= 0) {
       debugger;
       this.response.set('Please enter your name, email, and the number of guests before sending your RSVP.');
       this.shout.set('⚠️ RSVP incomplete');
@@ -203,9 +203,6 @@ export class App {
         );
         this.shout.set('Email sending failed');
         this.loading.set(false);
-
-
-
       });
 
     // this.response.set(`${guestName}, your RSVP is sent! You selected “${this.attending()}”.`);
